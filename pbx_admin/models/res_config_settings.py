@@ -15,12 +15,14 @@ class ResConfigSettings(models.TransientModel):
         string="Default Asterisk Server",
         config_parameter="pbx_admin.default_server_id",
     )
-    pbx_turn_server = fields.Char(
-        string="TURN Server (central)",
-        config_parameter="pbx.turn.server",
-        help="Coturn address for STUN+TURN, e.g. turn.vertel.se:3478. "
-        "Deployed to customer minions via Salt (odoo.conf + pillar).",
-    )
+    # `pbx_turn_server` deklareras INTE här. Fältet ägs av pbx_base, som
+    # pbx_admin beror på — båda vyerna läser samma fält.
+    #
+    # Att deklarera det på nytt gav två definitioner av samma fältnamn på
+    # res.config.settings. När bara pbx_base uppgraderades laddades registret
+    # om med bara den ena definitionen, pbx_admins vy fick `_unknown`
+    # tillbaka, och Settings-sidan kraschade i onchange:
+    #   AttributeError: '_unknown' object has no attribute 'id'
     rabbitmq_host = fields.Char(
         string="RabbitMQ Host (central)",
         config_parameter="pbx_admin.rabbitmq_host",
