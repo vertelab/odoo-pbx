@@ -8,6 +8,7 @@
         id="menu_pbx_root"
         name="PBX"
         sequence="90"
+        web_icon="pbx_base,static/description/icon.png"
         groups="pbx_base.group_pbx_operator,pbx_base.group_pbx_office,pbx_base.group_pbx_admin"
     />
 
