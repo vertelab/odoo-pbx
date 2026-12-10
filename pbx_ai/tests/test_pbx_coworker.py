@@ -36,6 +36,8 @@ class TestCoworkerExtension(common.TransactionCase):
             'login': 'ai-test-coworker@example.com',
             'email': 'ai-test-coworker@example.com',
             'personal_coworker_id': cls.coworker.id,
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
         })
         cls.coworker.write({'employee_id': cls.employee.id})
         cls.extension = cls.env['pbx.extension'].create({
@@ -92,6 +94,8 @@ class TestCoworkerDialplan(common.TransactionCase):
             'login': 'ai-test-coworker2@example.com',
             'email': 'ai-test-coworker2@example.com',
             'personal_coworker_id': cls.coworker.id,
+            'company_id': cls.env.company.id,
+            'company_ids': [(6, 0, [cls.env.company.id])],
         })
         cls.coworker.write({'employee_id': cls.employee.id})
         cls.extension = cls.env['pbx.extension'].create({
